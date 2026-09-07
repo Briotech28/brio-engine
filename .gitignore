@@ -1,0 +1,25 @@
+# BRIO repository safety
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+**/secrets.env
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python/runtime
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
