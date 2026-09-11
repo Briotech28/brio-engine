@@ -1,0 +1,292 @@
+{
+  "version": "2.1-RC1",
+  "as_of": "2026-09-10",
+  "status": "DOCUMENTATION_RELEASE_CANDIDATE_NOT_PRODUCTION_CERTIFICATION",
+  "approval_modes": [
+    "REVIEW_EVERYTHING",
+    "ASSISTED",
+    "CONTROLLED_AUTOPILOT"
+  ],
+  "archive_states": [
+    "DISCOVERED",
+    "PROCESSING_SOURCE",
+    "READY_SOURCE",
+    "TRANSFER_QUEUED",
+    "TRANSFERRING",
+    "B2_WRITTEN",
+    "VERIFYING",
+    "VERIFIED",
+    "RETRY_WAIT",
+    "MANUAL_ATTENTION",
+    "EXPIRED_SOURCE"
+  ],
+  "job_states": [
+    "QUEUED",
+    "CLAIMED",
+    "RUNNING",
+    "RETRY_WAIT",
+    "SUCCEEDED",
+    "DEAD_LETTER",
+    "MANUAL_ATTENTION",
+    "CANCELED"
+  ],
+  "publication_states": [
+    "DRAFT",
+    "READY_FOR_REVIEW",
+    "CHANGES_REQUESTED",
+    "REJECTED",
+    "AUTHORIZED",
+    "SCHEDULED",
+    "DISPATCHING",
+    "EXTERNAL_PENDING",
+    "PUBLISHED",
+    "RECONCILIATION_REQUIRED",
+    "ACTION_REQUIRED",
+    "FAILED",
+    "CANCELED",
+    "REMOVAL_PENDING",
+    "REMOVED"
+  ],
+  "approval_states": [
+    "PENDING",
+    "APPROVED",
+    "DECLINED",
+    "INVALIDATED",
+    "REVOKED",
+    "EXPIRED"
+  ],
+  "removal_states": [
+    "REQUESTED",
+    "QUEUED",
+    "SENT",
+    "VERIFICATION_PENDING",
+    "VERIFIED_REMOVED",
+    "ACTION_REQUIRED",
+    "FAILED",
+    "CANCELED"
+  ],
+  "creator_states": [
+    "ONBOARDING",
+    "CALIBRATING",
+    "ACTIVE",
+    "PAUSED",
+    "OFFBOARDING",
+    "ARCHIVED"
+  ],
+  "roles": [
+    "TENANT_OWNER",
+    "TENANT_ADMIN",
+    "CREATOR_OWNER",
+    "EDITOR",
+    "APPROVER",
+    "PUBLISHER",
+    "ANALYST",
+    "BILLING_MANAGER",
+    "SUPPORT_SCOPED"
+  ],
+  "plans": [
+    {
+      "code": "creator",
+      "price_usd": 249,
+      "source_hours": 10,
+      "review_clips": 20,
+      "publications": 80,
+      "destination_accounts": 4,
+      "storage_tb": 0.5
+    },
+    {
+      "code": "growth",
+      "price_usd": 599,
+      "source_hours": 30,
+      "review_clips": 60,
+      "publications": 240,
+      "destination_accounts": 5,
+      "storage_tb": 1.5
+    },
+    {
+      "code": "scale",
+      "price_usd": 1299,
+      "source_hours": 65,
+      "review_clips": 120,
+      "publications": 600,
+      "destination_accounts": 10,
+      "storage_tb": 3
+    }
+  ],
+  "quality_profiles": [
+    {
+      "id": "Q720-FALLBACK",
+      "raster": "1280x720",
+      "fps": "30",
+      "video_mbps": 4,
+      "purpose": "declared degraded live fallback"
+    },
+    {
+      "id": "Q1080-LIVE",
+      "raster": "1920x1080",
+      "fps": "30",
+      "video_mbps": 6,
+      "purpose": "initial calibrated landscape live target"
+    },
+    {
+      "id": "Q1080-MOTION",
+      "raster": "1920x1080",
+      "fps": "60",
+      "video_mbps": 8,
+      "purpose": "motion when ingest, account and destination allow"
+    },
+    {
+      "id": "Q1440-MASTER",
+      "raster": "2560x1440",
+      "fps": "30",
+      "video_mbps": 15,
+      "purpose": "optional higher-quality acquisition; not Kick delivery"
+    },
+    {
+      "id": "Q2160-MASTER",
+      "raster": "3840x2160",
+      "fps": "30",
+      "video_mbps": 30,
+      "purpose": "optional UHD acquisition; separate destination rendition"
+    },
+    {
+      "id": "Q1080-VERTICAL",
+      "raster": "1080x1920",
+      "fps": "30 or source rate",
+      "video_mbps": 8,
+      "purpose": "native/adequately sampled finished vertical, calibrated per destination"
+    }
+  ],
+  "priority_classes": {
+    "P0": "source preservation near expiry or critical safety",
+    "P1": "fresh source and due authorized publication",
+    "P2": "recent backlog",
+    "P3": "older backlog and discretionary generation"
+  },
+  "proposed_service_targets": {
+    "discovery_minutes": 5,
+    "candidate_minutes_after_transcript": 30,
+    "ready_asset_minutes_after_semantic": 60,
+    "first_external_portal_monthly_availability_target": 0.995,
+    "paid_stage_rpo_minutes": 15,
+    "paid_stage_rto_hours": 4
+  },
+  "notes": [
+    "Plan allowances and price hypotheses require commercial signoff before sale.",
+    "Service targets are engineering acceptance targets, not current measured SLAs.",
+    "State vocabulary requires an additive migration map against the actual live schema.",
+    "Languages share canonical Story/Episode/creator identity; no duplicated Canon or tenant per language.",
+    "Default customer data redaction precedes external localization; approved ordinary-information exceptions are rendition/destination/time scoped.",
+    "New localization prices/allowances are not approved by original plan prices; live and dubbing activation require separate gates."
+  ],
+  "localization_levels": [
+    "L0_METADATA",
+    "L1_SUBTITLES",
+    "L2_DUB",
+    "L3_LIP_SYNC_OR_NATIVE_SCENE"
+  ],
+  "localization_states": [
+    "PLANNED",
+    "INPUT_READY",
+    "TRANSLATING",
+    "REVIEW_REQUIRED",
+    "TEXT_APPROVED",
+    "RENDERING",
+    "QC_REQUIRED",
+    "READY_FOR_AUTHORIZATION",
+    "HOLD",
+    "STALE",
+    "FAILED",
+    "CANCELED"
+  ],
+  "live_localization_modes": [
+    "POST_LIVE",
+    "PRE_RECORDED_LOCALIZED_PLAYOUT",
+    "LIVE_DELAYED",
+    "LIVE_REALTIME"
+  ],
+  "live_localization_default": "NOT_QUALIFIED",
+  "distribution_modes": [
+    "SAME_POST_TRACKS",
+    "SEPARATE_ACCOUNT_RENDITION"
+  ],
+  "voice_modes": [
+    "ORIGINAL_AUDIO",
+    "STOCK_TRANSLATION_VOICE",
+    "AUTHORIZED_CREATOR_VOICE",
+    "AUTHORIZED_PARTICIPANT_VOICE"
+  ],
+  "privacy_defaults": {
+    "face_obscuring_default": "OFF",
+    "customer_pii_default": "REDACT_FOR_PUBLICATION",
+    "automatic_voice_cloning": "OFF",
+    "lip_sync_default": "OFF",
+    "exception_behavior": "EXACT_SCOPE_APPROVAL_ONLY",
+    "unknown_detection": "HOLD_FOR_REVIEW"
+  },
+  "privacy_exception_states": [
+    "REQUESTED",
+    "REVIEW_REQUIRED",
+    "APPROVED",
+    "DENIED",
+    "REVOKED",
+    "EXPIRED"
+  ],
+  "privacy_exception_eligible_categories": [
+    "CUSTOMER_DISPLAY_NAME",
+    "RESIDENTIAL_ADDRESS",
+    "PERSONAL_PHONE",
+    "PERSONAL_EMAIL",
+    "AUTHORIZED_PUBLIC_BUSINESS_CONTACT"
+  ],
+  "privacy_exception_nonoverridable_categories": [
+    "PASSWORD",
+    "API_SECRET",
+    "OAUTH_TOKEN",
+    "SECURITY_PHRASE",
+    "PAYMENT_CREDENTIAL",
+    "BANK_ACCESS_CREDENTIAL",
+    "CUSTOMER_ACCOUNT_NUMBER"
+  ],
+  "localization_units": [
+    "TRANSLATION_TEXT_USAGE",
+    "SUBTITLE_TARGET_MINUTE",
+    "DUB_TARGET_MINUTE",
+    "LOCALIZED_RENDER",
+    "PUBLICATION_COMPONENT_OPERATION",
+    "STORAGE_BYTE_TIME",
+    "LIVE_TARGET_MINUTE"
+  ],
+  "locale_identity": {
+    "standard": "BCP47",
+    "source_unknown": "und",
+    "mixed_source": "mul_with_segment_language",
+    "fallback": "EXPLICIT_APPROVED_MAPPING_ONLY",
+    "same_locale_does_not_imply_same_market": true
+  },
+  "approval_fingerprint_extensions": [
+    "source_release_digest",
+    "localization_level",
+    "audio_locale",
+    "subtitle_locale",
+    "metadata_locale",
+    "translated_script_digest",
+    "subtitle_track_digest",
+    "dub_track_digest",
+    "glossary_version",
+    "voice_grant_versions",
+    "privacy_policy_version",
+    "privacy_exception_versions",
+    "locale_route_version"
+  ],
+  "job_types_added": [
+    "PLAN_LOCALIZATION",
+    "TRANSLATE_RENDITION",
+    "VALIDATE_TRANSLATION",
+    "RENDER_LOCALIZED_MEDIA",
+    "VERIFY_LOCALIZED_MEDIA",
+    "RECONCILE_PUBLICATION_COMPONENT",
+    "RUN_LIVE_LOCALIZATION",
+    "RENDER_REQUESTED_FACE_PROTECTION"
+  ]
+}
